@@ -780,15 +780,17 @@
             { name: "Batagor", type: "Makanan", price: 15000, desc: "Bumbu kacang gurih.", image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&h=600&q=85" },
             { name: "Matcha Latte", type: "Minuman", price: 22000, desc: "Minuman teh hijau dingin.", image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&h=600&q=85" }
         ];
+        const DEFAULT_SHEETS_WEBHOOK = https://script.google.com/macros/s/DEPLOYMENT_ID_https://script.google.com/macros/s/AKfycbxxHlXMPDdSEm3gFnuKakQI57AZFkyLrzYFBxh3tod_o786ucSSfLET9oEIt5vUCtNt/exec;
+        const defaultData = { sheetsWebhook: DEFAULT_SHEETS_WEBHOOK, merchants: {}, products: [], vouchers: [] };
 
-        const defaultData = { sheetsWebhook: "", merchants: {}, products: [], vouchers: [] };
 
         let appData = (() => {
             try {
                 const parsed = JSON.parse(localStorage.getItem("marintisDataPosterV10"));
                 if (parsed && typeof parsed === "object") {
                     return {
-                        sheetsWebhook: parsed.sheetsWebhook || "",
+                        sheetsWebhook: parsed.sheetsWebhook || DEFAULT_SHEETS_WEBHOOK, 
+ 
                         merchants: parsed.merchants || {},
                         products: Array.isArray(parsed.products) ? parsed.products : [],
                         vouchers: Array.isArray(parsed.vouchers) ? parsed.vouchers : []
